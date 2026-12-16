@@ -1,0 +1,5 @@
+url: https://practicesoftwaretesting.com
+---
+- launchApp
+- tapOn: "Sign in"
+- assertVisible: "Login"

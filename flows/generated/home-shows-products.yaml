@@ -1,0 +1,12 @@
+url: https://practicesoftwaretesting.com
+---
+- openLink: https://practicesoftwaretesting.com
+# Product names are dynamic data, so we assert on the per-card compare button.
+# Its id is exposed by Maestro as "Comparar" (the app rendered in Spanish);
+# no data-test attribute is visible to Maestro on the product cards.
+- extendedWaitUntil:
+    visible:
+      id: "Comparar"
+    timeout: 15000
+- assertVisible:
+    id: "Comparar"

@@ -1,0 +1,15 @@
+url: https://practicesoftwaretesting.com
+---
+# openLink ya carga la página; el appId/url del encabezado no necesita un segundo paso.
+- openLink: https://practicesoftwaretesting.com
+# Fuerza el idioma a EN sea cual sea el idioma inicial del navegador (ES, FR, DE...).
+- tapOn:
+    id: "language"
+- tapOn: "EN"
+- assertVisible: "Sign in"
+# Al pulsar "Sign in" debe aparecer el formulario de login.
+- tapOn: "Sign in"
+- assertVisible: "Email address.*"
+- assertVisible: "Password.*"
+- assertVisible:
+    id: "Login"
