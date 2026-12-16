@@ -1,34 +1,47 @@
 # toolshop-agentic-qa
 
-A small QA agent that writes, runs and fixes [Maestro](https://maestro.dev) web test flows
-for [Practice Software Testing](https://practicesoftwaretesting.com).
+Exploring how AI agents can help with test automation.
 
-## How it works
-- **Claude Code** provides the agent loop (decide, call a tool, read the result, repeat).
-- **Maestro MCP server** gives the agent tools to inspect the page and run flows.
-- **`.claude/agents/maestro-flow-generator.md`** defines the agent: its process, rules and allowed tools.
-- **`CLAUDE.md`** holds project-wide rules.
+The goal is to understand how an agent works and where it is useful in QA:
+generating end-to-end web tests with [Maestro](https://maestro.dev) for
+[Practice Software Testing](https://practicesoftwaretesting.com) (Toolshop),
+and checking whether the tests it writes are actually any good.
 
-## Guardrails
-- The agent writes only to `flows/generated/`; hand-written flows in `flows/` are never touched.
-- It must inspect the real page before writing selectors.
-- Every flow forces the page language to English first, so results do not depend on the browser's language.
-- Maximum 3 fix attempts per flow, then it stops and explains.
-- Every flow ends with an assertion that proves the request (no "green but empty" tests).
-- Generated flows are reviewed by a human before they are used anywhere else.
+## What I tried
+1. **Hand-written Maestro flow** as a baseline (`flows/login.yaml`).
+2. **Claude Code + Maestro MCP**: asking an agent to write, run and fix flows
+   against the real site. It found things a script would miss, like the page
+   loading in another language and breaking a text-based assertion.
+3. **A custom subagent** (`.claude/agents/`) with its own rules: inspect the page
+   before choosing selectors, prefer ids over text, always test in English,
+   and end every flow with an assertion that proves the request.
+4. **A small evaluation** (`evals/`): 5 requests with clear success criteria,
+   to measure the agent instead of trusting it.
+5. **An agent loop written from scratch** on the Anthropic API
+   (`experiments/standalone-agent/`), to understand what the tooling does under the hood.
 
-## Evaluation
-5 requests with a clear success criterion live in [`evals/requests.md`](evals/requests.md).
-Results and lessons learned: [`evals/results.md`](evals/results.md).
+## Project structure
+```
+.claude/agents/   subagent definition (rules, tools, process)
+flows/            Maestro flows: hand-written, and generated/ by the agent
+evals/            evaluation requests and results
+experiments/      standalone agent built on the API
+docs/             notes, screenshots and roadmap
+CLAUDE.md         project-wide rules for the agent
+```
 
-## Standalone version (experimental)
-[`experiments/standalone-agent/`](experiments/standalone-agent) contains a from-scratch agent loop
-using the Anthropic API directly (tools: write_flow, read_flow, run_flow; limits enforced in code).
-It needs an API key and has no way to inspect the page yet. It writes into the same `flows/generated/` folder.
+## Things I'm paying attention to
+- Tests that pass but prove nothing (weak or missing assertions).
+- Selectors that break easily: page language, hardcoded data, text instead of ids.
+- Keeping a human in the loop: generated flows are reviewed before they are trusted.
 
-## Run it
+## Try it
+Requires [Claude Code](https://code.claude.com) and the Maestro CLI with its MCP server registered as `maestro`.
 ```bash
 cd toolshop-agentic-qa
 claude
-# then: "Use the maestro-flow-generator agent to create a flow that adds a product to the cart"
+# "Use the maestro-flow-generator subagent to create a flow that adds a product to the cart"
 ```
+
+## Status
+Work in progress. See [`docs/roadmap.md`](docs/roadmap.md) for what is done and what is next.
