@@ -2,6 +2,7 @@
 
 ## Done
 - [x] Project structure and rename to toolshop-agentic-qa
+- [x] Git repo created and connected to GitHub (`origin`)
 - [x] Subagent `maestro-flow-generator` with process, hard rules and final-answer format
 - [x] Evaluation requests and results template (`evals/`)
 - [x] Standalone API agent moved to `experiments/standalone-agent/`
@@ -34,8 +35,7 @@
 - [ ] Decide what to do with `lint_flow.sh`: give the agent a shell tool, or run it in CI
 
 ## Stage 5: publish
-- [ ] `git init` and first commit
-- [ ] Connect to the GitHub repo (pull first if it already has content)
+- [ ] Push the local commits to GitHub
 - [ ] Check that the symbolic links (`.agents/`, `AGENTS.md`) survive cloning on other systems
 - [ ] Complete the README with results and lessons learned
 
