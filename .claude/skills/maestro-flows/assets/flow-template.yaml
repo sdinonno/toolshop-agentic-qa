@@ -1,0 +1,24 @@
+url: https://practicesoftwaretesting.com
+---
+# Clean state: cart, language and cookies persist between runs.
+- clearState
+- openLink: https://practicesoftwaretesting.com
+- extendedWaitUntil:
+    visible:
+      id: "language"
+    timeout: 15000
+# Force English only if the page is not already in English ("Home" is the English menu entry).
+- runFlow:
+    when:
+      notVisible: "Home"
+    commands:
+      - tapOn:
+          id: "language"
+      # No id on the language options, so English text is used.
+      - tapOn: "EN"
+      - extendedWaitUntil:
+          visible: "Home"
+          timeout: 10000
+# TODO: replace this line and the next ones with the steps of the request.
+# The last step must be an assertVisible that proves the request.
+- assertVisible: "REPLACE_ME"

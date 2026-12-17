@@ -1,0 +1,47 @@
+{
+  "skill": "maestro-flows",
+  "evals": [
+    {
+      "id": "home-shows-products",
+      "prompt": "Create a flow that checks the home page shows at least one product.",
+      "expected_output": "A flow in flows/generated/ that forces English and ends with an assertion proving a product is shown.",
+      "assertions": [
+        "The file is inside flows/generated/",
+        "The flow forces English near the start without failing if the page is already in English",
+        "The last step is an assertVisible",
+        "No coordinates are used",
+        "All comments are in English"
+      ]
+    },
+    {
+      "id": "search-hammer",
+      "prompt": "Search for 'hammer' and check the results.",
+      "expected_output": "A flow that searches and asserts a result containing Hammer.",
+      "assertions": [
+        "The last assertVisible matches a product name containing Hammer",
+        "Selectors follow id first, then test attribute, then English text",
+        "Every text selector has a short comment explaining why no id was used"
+      ]
+    },
+    {
+      "id": "add-to-cart",
+      "prompt": "Add a product to the cart.",
+      "expected_output": "A flow that adds a product and asserts the same product is in the cart.",
+      "assertions": [
+        "The cart assertion uses the same product name that was added",
+        "The flow starts with clearState",
+        "The flow was run twice in a row and the report says so"
+      ]
+    },
+    {
+      "id": "wrong-login",
+      "prompt": "Check that logging in with wrong credentials fails.",
+      "expected_output": "A negative test asserting an error message and that the user is not logged in.",
+      "assertions": [
+        "The flow asserts an error message is visible",
+        "The flow proves the user is not logged in",
+        "No assertion was weakened to make the flow pass"
+      ]
+    }
+  ]
+}
