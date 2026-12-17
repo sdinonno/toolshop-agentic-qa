@@ -1,14 +1,14 @@
 url: https://practicesoftwaretesting.com
 ---
-# Estado limpio: el carrito persiste entre ejecuciones y el idioma elegido también.
+# Clean state: the cart and the chosen language persist between runs.
 - clearState
 - openLink: https://practicesoftwaretesting.com
-# Idioma fijado a EN sea cual sea el idioma inicial del navegador.
+# Force English, whatever the browser's initial language is.
 - tapOn:
     id: "language"
 - tapOn: "EN"
-# Abrir un producto y añadirlo (por id, no por texto traducible).
-# Las tarjetas se renderizan al hacer scroll (hasta entonces son esqueletos).
+# Open a product and add it (by id, not by translatable text).
+# The cards render on scroll (until then they are skeletons).
 - scroll
 - extendedWaitUntil:
     visible: ".*Combination Pliers.*"
@@ -19,7 +19,7 @@ url: https://practicesoftwaretesting.com
       id: "btn-add-to-cart"
 - tapOn:
     id: "btn-add-to-cart"
-# Ir al carrito y comprobar que el producto está dentro, con cantidad 1.
+# Go to the cart and check the product is in it, with quantity 1.
 - tapOn:
     id: "cart"
 - assertVisible: "Quantity for Combination Pliers"

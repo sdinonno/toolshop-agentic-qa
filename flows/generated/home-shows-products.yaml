@@ -1,12 +1,29 @@
 url: https://practicesoftwaretesting.com
 ---
+- clearState
 - openLink: https://practicesoftwaretesting.com
-# Product names are dynamic data, so we assert on the per-card compare button.
-# Its id is exposed by Maestro as "Comparar" (the app rendered in Spanish);
-# no data-test attribute is visible to Maestro on the product cards.
 - extendedWaitUntil:
     visible:
-      id: "Comparar"
+      id: "language"
+    timeout: 15000
+# Force English only if the page is not already in English ("Home" is the English menu entry).
+- runFlow:
+    when:
+      notVisible: "Home"
+    commands:
+      - tapOn:
+          id: "language"
+      # No id on the language options, so English text is used.
+      - tapOn: "EN"
+      - extendedWaitUntil:
+          visible: "Home"
+          timeout: 10000
+# Product names are dynamic data, so we assert on the per-card compare button id
+# ("Compare" in English); it is the only product-card element Maestro exposes
+# (no data-test attribute is visible). One card existing proves a product is shown.
+- extendedWaitUntil:
+    visible:
+      id: "Compare"
     timeout: 15000
 - assertVisible:
-    id: "Comparar"
+    id: "Compare"
